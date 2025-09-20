@@ -1,0 +1,47 @@
+Shiny 应用推介
+========================================================
+author: Your Name
+date: 2025-09-20
+
+<div style="font-size: 0.9em;">本演示由 RStudio Presenter 生成（5 页，含可执行 R 代码）。</div>
+
+应用概述
+========================================================
+
+- 主题：基于 **mtcars** 的油耗预测（模型：`mpg ~ wt + hp + am`）  
+- 小部件输入：重量（滑块）、马力（滑块）、变速箱（单选）  
+- 输出：预测 MPG + 预测区间，散点图标注，模型摘要  
+- 在线演示：部署到 shinyapps.io 或 Shiny Server
+
+模型与数据
+========================================================
+
+```{r message=FALSE, warning=FALSE}
+model <- lm(mpg ~ wt + hp + am, data = mtcars)
+summary(model)$coefficients
+```
+
+即时预测示例
+========================================================
+
+```{r}
+newdata <- data.frame(wt = 3.0, hp = 120, am = 0)
+predict(model, newdata, interval = "prediction")
+```
+
+可视化
+========================================================
+
+```{r, message=FALSE, warning=FALSE}
+library(ggplot2)
+ggplot(mtcars, aes(wt, mpg, color = factor(am))) +
+  geom_point(size=2) + theme_minimal() +
+  labs(title="mtcars: mpg vs wt", color="am")
+```
+
+结束与链接
+========================================================
+
+- 代码仓库：上传 `ui.R` 与 `server.R` 至 GitHub。  
+- 发布：RStudio Presenter 直接发布到 RPubs，或导出 HTML 并推到 GitHub Pages。  
+- 构建日期：2025-09-20
